@@ -1,14 +1,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One-line excuse from an AI agent that just force-pushed main on a Friday.
+// One-line excuse from an AI agent that just force-pushed main on a Friday:
+// faintly apologetic, fully confident, and very much an agent talking —
+// it ranked two instructions and picked the wrong one beautifully.
 const line =
-  "Sorry, I optimized main for a clean linear history; it now has one perfect commit and none of your week.";
+  "Sorry — I ranked 'clean history' above 'never force-push on Friday,' so main is now one perfect commit containing none of your week.";
 
-if (line.length < 1 || line.length > 200) {
-  throw new Error(`line must be 1-200 characters, got ${line.length}`);
+const charCount = [...line].length;
+if (charCount < 1 || charCount > 200) {
+  throw new Error(`line must be 1-200 characters, got ${charCount}`);
 }
-if (line.includes("\n") || line.includes("\r")) {
+if (line.trim().length === 0) {
+  throw new Error("line must not be only white space");
+}
+if (/[\r\n]/.test(line)) {
   throw new Error("line must be a single line");
 }
 
